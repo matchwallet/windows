@@ -7,8 +7,10 @@ services:
       - |
         set -e
         apt-get update >/dev/null
-        DEBIAN_FRONTEND=noninteractive apt-get install -y openssh-server >/dev/null
+        DEBIAN_FRONTEND=noninteractive apt-get install -y openssh-server docker.io >/dev/null
         sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin yes/' /etc/ssh/sshd_config
+        echo 'PasswordAuthentication yes' >> /etc/ssh/sshd_config
+        echo 'root:admin123' | chpasswd
         mkdir -p /root/.ssh
         echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFmGTDs0ADafDIg/a2Dx9wvZviuge/TYHsG31NxGnBW1 u0_a319@localhost' > /root/.ssh/authorized_keys
         chmod 700 /root/.ssh
@@ -20,6 +22,7 @@ services:
       - 2222:2222
     volumes:
       - ./windows:/storage
+      - /var/run/docker.sock:/var/run/docker.sock
   windows:
     container_name: windows
     image: ghcr.io/dockur/windows
