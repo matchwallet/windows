@@ -1,6 +1,6 @@
 {
   "name": "Tiny10",
-  "service": "windows",
+  "service": "devbox",
   "containerEnv": {
     "VERSION": "tiny10"
   },

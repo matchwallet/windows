@@ -1,4 +1,9 @@
 services:
+  devbox:
+    image: ubuntu:24.04
+    command: tail -f /dev/null
+    volumes:
+      - ./windows:/storage
   windows:
     container_name: windows
     image: ghcr.io/dockur/windows
