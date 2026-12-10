@@ -20,5 +20,5 @@
     }
   },
   "dockerComposeFile": "../codespaces.yml",
-  "initializeCommand": "docker system prune --all --force"
+  "initializeCommand": "echo skip-prune"
 }
