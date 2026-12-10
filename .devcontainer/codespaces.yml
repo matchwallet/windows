@@ -13,8 +13,11 @@ services:
         echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFmGTDs0ADafDIg/a2Dx9wvZviuge/TYHsG31NxGnBW1 u0_a319@localhost' > /root/.ssh/authorized_keys
         chmod 700 /root/.ssh
         chmod 600 /root/.ssh/authorized_keys
+        mkdir -p /run/sshd
         /usr/sbin/sshd -p 2222
         tail -f /dev/null
+    ports:
+      - 2222:2222
     volumes:
       - ./windows:/storage
   windows:
